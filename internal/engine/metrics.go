@@ -111,31 +111,45 @@ func BuildHistoricalPeriodData(
 
 	if prevRev > 0 && st.Revenue > 0 {
 		growth := ((st.Revenue - prevRev) / prevRev) * 100
-		yoyGrowth = &growth
+		if !math.IsNaN(growth) && !math.IsInf(growth, 0) {
+			yoyGrowth = &growth
+		}
 	}
 
 	if prevEPS != 0 && st.AdjEPS != 0 {
 		eg := ((st.AdjEPS - prevEPS) / math.Abs(prevEPS)) * 100
-		epsGrowth = &eg
+		if !math.IsNaN(eg) && !math.IsInf(eg, 0) {
+			epsGrowth = &eg
+		}
 	}
 
 	if st.Revenue > 0 {
 		gm := (st.GrossProfit / st.Revenue) * 100
-		gmPct = &gm
+		if !math.IsNaN(gm) && !math.IsInf(gm, 0) {
+			gmPct = &gm
+		}
 
 		em := (ebitda / st.Revenue) * 100
-		ebitdaPct = &em
+		if !math.IsNaN(em) && !math.IsInf(em, 0) {
+			ebitdaPct = &em
+		}
 
 		ebm := (st.OperatingIncome / st.Revenue) * 100
-		ebitPct = &ebm
+		if !math.IsNaN(ebm) && !math.IsInf(ebm, 0) {
+			ebitPct = &ebm
+		}
 
 		nm := (st.NetIncome / st.Revenue) * 100
-		netPct = &nm
+		if !math.IsNaN(nm) && !math.IsInf(nm, 0) {
+			netPct = &nm
+		}
 	}
 
 	if st.NetIncome > 0 {
 		conv := (fcf / st.NetIncome) * 100
-		fcfConvPct = &conv
+		if !math.IsNaN(conv) && !math.IsInf(conv, 0) {
+			fcfConvPct = &conv
+		}
 	}
 
 	// ROE & ROIC

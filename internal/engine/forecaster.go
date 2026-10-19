@@ -226,7 +226,13 @@ func (f *Forecaster) ProjectForwardYear(
 		}
 	}
 
-	gmPct := (grossProfit / rev) * 100
+	var gmPct, ebitdaPct, ebitPct, netPct *float64
+	if rev > 0 {
+		gm := (grossProfit / rev) * 100
+		if !math.IsNaN(gm) && !math.IsInf(gm, 0) {
+			gmPct = &gm
+		}
+	}
 	ebitCandidate := ebitda - da
 	if netIncome > 0 && ebitCandidate < netIncome {
 		impliedEBIT := netIncome / 0.85
@@ -238,13 +244,26 @@ func (f *Forecaster) ProjectForwardYear(
 	} else {
 		ebit = ebitCandidate
 	}
-	ebitdaPct := (ebitda / rev) * 100
-	ebitPct := (ebit / rev) * 100
-	netPct := (netIncome / rev) * 100
+	if rev > 0 {
+		em := (ebitda / rev) * 100
+		if !math.IsNaN(em) && !math.IsInf(em, 0) {
+			ebitdaPct = &em
+		}
+		ebm := (ebit / rev) * 100
+		if !math.IsNaN(ebm) && !math.IsInf(ebm, 0) {
+			ebitPct = &ebm
+		}
+		nm := (netIncome / rev) * 100
+		if !math.IsNaN(nm) && !math.IsInf(nm, 0) {
+			netPct = &nm
+		}
+	}
 	var fcfConvPct *float64
 	if netIncome > 0 {
 		conv := (fcf / netIncome) * 100
-		fcfConvPct = &conv
+		if !math.IsNaN(conv) && !math.IsInf(conv, 0) {
+			fcfConvPct = &conv
+		}
 	}
 
 	return model.PeriodData{
@@ -254,13 +273,13 @@ func (f *Forecaster) ProjectForwardYear(
 		IsForward:                true,
 		Revenue:                  rev,
 		GrossProfit:              grossProfit,
-		GrossMarginPct:           &gmPct,
+		GrossMarginPct:           gmPct,
 		EBITDA:                   ebitda,
-		EBITDAMarginPct:          &ebitdaPct,
+		EBITDAMarginPct:          ebitdaPct,
 		EBIT:                     ebit,
-		EBITMarginPct:            &ebitPct,
+		EBITMarginPct:            ebitPct,
 		NetIncome:                netIncome,
-		NetMarginPct:             &netPct,
+		NetMarginPct:             netPct,
 		DilutedAdjEPS:            eps,
 		OperatingCashFlow:        cfo,
 		DepreciationAmortization: da,

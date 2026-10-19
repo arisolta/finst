@@ -52,11 +52,42 @@ func RenderScreen(ds *model.FinancialDataset, viewMode string) string {
 	}
 
 	priceStr := FormatPrice(ds.Price.SharePrice, ds.DisplayCurrency)
-	mktCapStr := FormatNullableNumber(&ds.Periods[3].Revenue, 1) // placeholder or actual
-	if ds.Periods[3].MarketCap != nil {
-		mktCapStr = FormatNullableNumber(ds.Periods[3].MarketCap, 1)
+
+	var ltmPeriod *model.PeriodData
+	for i := range ds.Periods {
+		if ds.Periods[i].PeriodType == model.PeriodTypeLTM || ds.Periods[i].Label == "LTM/Base" {
+			ltmPeriod = &ds.Periods[i]
+			break
+		}
 	}
-	evStr := FormatNullableNumber(ds.Periods[3].EnterpriseValue, 1)
+	if ltmPeriod == nil && len(ds.Periods) > 0 {
+		ltmPeriod = &ds.Periods[len(ds.Periods)-1]
+	}
+
+	mktCapStr := "--"
+	evStr := "--"
+	if ltmPeriod != nil {
+		if ltmPeriod.MarketCap != nil {
+			mktCapStr = FormatNullableNumber(ltmPeriod.MarketCap, 1)
+		}
+		if ltmPeriod.EnterpriseValue != nil {
+			evStr = FormatNullableNumber(ltmPeriod.EnterpriseValue, 1)
+		}
+	}
+	if mktCapStr == "--" && ds.Price.MarketCap > 0 {
+		val := ds.Price.MarketCap
+		if strings.Contains(ds.ScaleUnit, "Million") {
+			val /= 1_000_000.0
+		}
+		mktCapStr = FormatNumber(val, 1)
+	}
+	if evStr == "--" && ds.Price.EnterpriseValue > 0 {
+		val := ds.Price.EnterpriseValue
+		if strings.Contains(ds.ScaleUnit, "Million") {
+			val /= 1_000_000.0
+		}
+		evStr = FormatNumber(val, 1)
+	}
 
 	subBanner := fmt.Sprintf(" Share Price: %s  |  Market Cap: %s  |  Enterprise Value: %s  |  %s",
 		priceStr, mktCapStr, evStr, stdStr)

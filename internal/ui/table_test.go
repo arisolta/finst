@@ -143,3 +143,39 @@ func TestRenderScreen(t *testing.T) {
 		t.Errorf("invalid csv output: %v", err)
 	}
 }
+
+func TestRenderScreen_FewerThan4Periods(t *testing.T) {
+	SetColorsEnabled(false)
+
+	// Test 0, 1, 2, and 3 periods without panic
+	for count := 0; count <= 3; count++ {
+		var periods []model.PeriodData
+		for i := 0; i < count; i++ {
+			periods = append(periods, model.PeriodData{
+				Label:      "LTM/Base",
+				PeriodType: model.PeriodTypeLTM,
+				Revenue:    100.0,
+			})
+		}
+		ds := &model.FinancialDataset{
+			Company: model.CompanyInfo{
+				Ticker:   "TEST",
+				Name:     "Test Inc",
+				Exchange: "NYSE",
+			},
+			Price: model.PriceValuation{
+				SharePrice: 10.0,
+				MarketCap:  500.0,
+			},
+			DisplayCurrency: "USD",
+			ScaleUnit:       "in Millions",
+			Periods:         periods,
+		}
+
+		out := RenderScreen(ds, model.ViewStandard)
+		if !strings.Contains(out, "TEST NYSE") {
+			t.Errorf("expected header for %d periods, got %s", count, out)
+		}
+	}
+}
+

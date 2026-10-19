@@ -251,11 +251,15 @@ func (b *DatasetBuilder) BuildDataset(
 		// Compute YoY growth & EPS growth for forward year
 		if fwdPrevRev > 0 && fwdData.Revenue > 0 {
 			growth := ((fwdData.Revenue - fwdPrevRev) / fwdPrevRev) * 100
-			fwdData.YoYGrowthPct = &growth
+			if !math.IsNaN(growth) && !math.IsInf(growth, 0) {
+				fwdData.YoYGrowthPct = &growth
+			}
 		}
 		if fwdPrevEPS != 0 && fwdData.DilutedAdjEPS != 0 {
 			eg := ((fwdData.DilutedAdjEPS - fwdPrevEPS) / math.Abs(fwdPrevEPS)) * 100
-			fwdData.EPSGrowthPct = &eg
+			if !math.IsNaN(eg) && !math.IsInf(eg, 0) {
+				fwdData.EPSGrowthPct = &eg
+			}
 		}
 
 		// Calculate Forward Multiples
@@ -272,10 +276,10 @@ func (b *DatasetBuilder) BuildDataset(
 	scaleFactor := 1_000_000.0
 
 	// Check if data is already in millions or raw dollars
-	// If revenue > 1,000,000, we divide monetary aggregates by 1M
+	// If monetary aggregates > 1,000,000, we divide monetary aggregates by 1M
 	needsScaling := false
 	for _, p := range periods {
-		if p.Revenue > 1_000_000 {
+		if math.Abs(p.Revenue) > 1_000_000 || math.Abs(p.NetIncome) > 1_000_000 || math.Abs(p.OperatingCashFlow) > 1_000_000 || (p.MarketCap != nil && *p.MarketCap > 1_000_000) {
 			needsScaling = true
 			break
 		}

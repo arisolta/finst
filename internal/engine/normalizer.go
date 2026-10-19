@@ -37,11 +37,11 @@ func (n *StatementNormalizer) NormalizeStatements(
 	var ltmDirect *model.FinancialStatement
 
 	for _, st := range statements {
-		if st.PeriodType == model.PeriodAnnual && st.Revenue > 0 {
-			if existing, ok := annualMap[st.FiscalYear]; !ok || (st.Revenue > existing.Revenue || st.NetIncome != 0) {
+		if st.PeriodType == model.PeriodAnnual && hasFinancialData(st) {
+			if existing, ok := annualMap[st.FiscalYear]; !ok || (st.Revenue > existing.Revenue || (existing.Revenue == 0 && (st.NetIncome != 0 || st.TotalEquity > existing.TotalEquity))) {
 				annualMap[st.FiscalYear] = st
 			}
-		} else if st.PeriodType == model.PeriodQuarterly {
+		} else if st.PeriodType == model.PeriodQuarterly && hasFinancialData(st) {
 			quarterlies = append(quarterlies, st)
 		} else if st.PeriodType == "LTM" || st.PeriodType == "TTM" {
 			if ltmDirect == nil || st.PeriodEndDate > ltmDirect.PeriodEndDate {
@@ -69,7 +69,7 @@ func (n *StatementNormalizer) NormalizeStatements(
 
 	// Compute LTM from direct trailing statement, trailing quarters, or fallback to latest annual
 	var ltm model.FinancialStatement
-	if ltmDirect != nil && ltmDirect.Revenue > 0 {
+	if ltmDirect != nil && hasFinancialData(*ltmDirect) {
 		ltm = *ltmDirect
 		ltm.PeriodType = "LTM"
 		ltm.FiscalPeriod = "LTM"
@@ -98,10 +98,16 @@ func (n *StatementNormalizer) NormalizeStatements(
 	}, nil
 }
 
+func hasFinancialData(st model.FinancialStatement) bool {
+	return st.Revenue != 0 || st.NetIncome != 0 || st.OperatingIncome != 0 ||
+		st.OperatingCashFlow != 0 || st.TotalEquity != 0 || st.TotalDebt != 0 ||
+		st.CashAndEquiv != 0 || st.DilutedShares > 0
+}
+
 func (n *StatementNormalizer) computeLTM(quarters []model.FinancialStatement, annuals []model.FinancialStatement) model.FinancialStatement {
 	var validQuarters []model.FinancialStatement
 	for _, q := range quarters {
-		if q.Revenue > 0 {
+		if hasFinancialData(q) {
 			validQuarters = append(validQuarters, q)
 		}
 	}

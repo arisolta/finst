@@ -16,7 +16,7 @@ import (
 	"github.com/arisolta/finst/internal/ui"
 )
 
-const Version = "v1.0.10"
+const Version = "v1.0.11"
 
 func main() {
 	var (
