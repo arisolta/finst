@@ -100,17 +100,17 @@ type YahooAPIError struct {
 }
 
 type YahooQuoteSummaryResult struct {
-	Price                            YahooPrice                            `json:"price"`
-	SummaryDetail                    YahooSummaryDetail                    `json:"summaryDetail"`
-	AssetProfile                     YahooAssetProfile                     `json:"assetProfile"`
-	FinancialData                    YahooFinancialData                    `json:"financialData"`
-	DefaultKeyStatistics             YahooDefaultKeyStatistics             `json:"defaultKeyStatistics"`
-	IncomeStatementHistory           YahooIncomeStatementHistory           `json:"incomeStatementHistory"`
-	BalanceSheetHistory              YahooBalanceSheetHistory              `json:"balanceSheetHistory"`
-	CashflowStatementHistory         YahooCashflowStatementHistory         `json:"cashflowStatementHistory"`
-	IncomeStatementHistoryQuarterly  YahooIncomeStatementHistoryQuarterly  `json:"incomeStatementHistoryQuarterly"`
+	Price                             YahooPrice                             `json:"price"`
+	SummaryDetail                     YahooSummaryDetail                     `json:"summaryDetail"`
+	AssetProfile                      YahooAssetProfile                      `json:"assetProfile"`
+	FinancialData                     YahooFinancialData                     `json:"financialData"`
+	DefaultKeyStatistics              YahooDefaultKeyStatistics              `json:"defaultKeyStatistics"`
+	IncomeStatementHistory            YahooIncomeStatementHistory            `json:"incomeStatementHistory"`
+	BalanceSheetHistory               YahooBalanceSheetHistory               `json:"balanceSheetHistory"`
+	CashflowStatementHistory          YahooCashflowStatementHistory          `json:"cashflowStatementHistory"`
+	IncomeStatementHistoryQuarterly   YahooIncomeStatementHistoryQuarterly   `json:"incomeStatementHistoryQuarterly"`
 	CashflowStatementHistoryQuarterly YahooCashflowStatementHistoryQuarterly `json:"cashflowStatementHistoryQuarterly"`
-	EarningsTrend                    YahooEarningsTrend                    `json:"earningsTrend"`
+	EarningsTrend                     YahooEarningsTrend                     `json:"earningsTrend"`
 }
 
 type YahooPrice struct {
@@ -137,19 +137,19 @@ type YahooAssetProfile struct {
 }
 
 type YahooFinancialData struct {
-	CurrentPrice        YahooRawFmt `json:"currentPrice"`
-	EnterpriseValue     YahooRawFmt `json:"enterpriseValue"`
-	FinancialCurrency   string      `json:"financialCurrency"`
-	TotalRevenue        YahooRawFmt `json:"totalRevenue"`
-	GrossMargins        YahooRawFmt `json:"grossMargins"`
-	EbitdaMargins       YahooRawFmt `json:"ebitdaMargins"`
-	OperatingMargins    YahooRawFmt `json:"operatingMargins"`
-	ProfitMargins       YahooRawFmt `json:"profitMargins"`
-	ReturnOnEquity      YahooRawFmt `json:"returnOnEquity"`
-	OperatingCashflow   YahooRawFmt `json:"operatingCashflow"`
-	FreeCashflow        YahooRawFmt `json:"freeCashflow"`
-	TotalDebt           YahooRawFmt `json:"totalDebt"`
-	TotalCash           YahooRawFmt `json:"totalCash"`
+	CurrentPrice      YahooRawFmt `json:"currentPrice"`
+	EnterpriseValue   YahooRawFmt `json:"enterpriseValue"`
+	FinancialCurrency string      `json:"financialCurrency"`
+	TotalRevenue      YahooRawFmt `json:"totalRevenue"`
+	GrossMargins      YahooRawFmt `json:"grossMargins"`
+	EbitdaMargins     YahooRawFmt `json:"ebitdaMargins"`
+	OperatingMargins  YahooRawFmt `json:"operatingMargins"`
+	ProfitMargins     YahooRawFmt `json:"profitMargins"`
+	ReturnOnEquity    YahooRawFmt `json:"returnOnEquity"`
+	OperatingCashflow YahooRawFmt `json:"operatingCashflow"`
+	FreeCashflow      YahooRawFmt `json:"freeCashflow"`
+	TotalDebt         YahooRawFmt `json:"totalDebt"`
+	TotalCash         YahooRawFmt `json:"totalCash"`
 }
 
 type YahooDefaultKeyStatistics struct {
@@ -170,15 +170,15 @@ type YahooIncomeStatementHistoryQuarterly struct {
 }
 
 type YahooIncomeStatement struct {
-	EndDate                  YahooRawFmt `json:"endDate"`
-	TotalRevenue             YahooRawFmt `json:"totalRevenue"`
-	CostOfRevenue            YahooRawFmt `json:"costOfRevenue"`
-	GrossProfit              YahooRawFmt `json:"grossProfit"`
-	OperatingIncome          YahooRawFmt `json:"operatingIncome"`
-	NetIncome                YahooRawFmt `json:"netIncome"`
-	ResearchDevelopment      YahooRawFmt `json:"researchDevelopment"`
+	EndDate                      YahooRawFmt `json:"endDate"`
+	TotalRevenue                 YahooRawFmt `json:"totalRevenue"`
+	CostOfRevenue                YahooRawFmt `json:"costOfRevenue"`
+	GrossProfit                  YahooRawFmt `json:"grossProfit"`
+	OperatingIncome              YahooRawFmt `json:"operatingIncome"`
+	NetIncome                    YahooRawFmt `json:"netIncome"`
+	ResearchDevelopment          YahooRawFmt `json:"researchDevelopment"`
 	SellingGeneralAdministrative YahooRawFmt `json:"sellingGeneralAdministrative"`
-	TotalOperatingExpenses   YahooRawFmt `json:"totalOperatingExpenses"`
+	TotalOperatingExpenses       YahooRawFmt `json:"totalOperatingExpenses"`
 }
 
 type YahooBalanceSheetHistory struct {
@@ -186,14 +186,14 @@ type YahooBalanceSheetHistory struct {
 }
 
 type YahooBalanceSheet struct {
-	EndDate                  YahooRawFmt `json:"endDate"`
-	Cash                     YahooRawFmt `json:"cash"`
-	ShortTermInvestments     YahooRawFmt `json:"shortTermInvestments"`
-	CashAndCashEquivalents   YahooRawFmt `json:"cashAndCashEquivalents"`
-	LongTermDebt             YahooRawFmt `json:"longTermDebt"`
-	ShortLongTermDebt        YahooRawFmt `json:"shortLongTermDebt"`
-	TotalStockholderEquity   YahooRawFmt `json:"totalStockholderEquity"`
-	PreferredStock           YahooRawFmt `json:"preferredStock"`
+	EndDate                YahooRawFmt `json:"endDate"`
+	Cash                   YahooRawFmt `json:"cash"`
+	ShortTermInvestments   YahooRawFmt `json:"shortTermInvestments"`
+	CashAndCashEquivalents YahooRawFmt `json:"cashAndCashEquivalents"`
+	LongTermDebt           YahooRawFmt `json:"longTermDebt"`
+	ShortLongTermDebt      YahooRawFmt `json:"shortLongTermDebt"`
+	TotalStockholderEquity YahooRawFmt `json:"totalStockholderEquity"`
+	PreferredStock         YahooRawFmt `json:"preferredStock"`
 }
 
 type YahooCashflowStatementHistory struct {
@@ -205,11 +205,11 @@ type YahooCashflowStatementHistoryQuarterly struct {
 }
 
 type YahooCashflowStatement struct {
-	EndDate                     YahooRawFmt `json:"endDate"`
+	EndDate                          YahooRawFmt `json:"endDate"`
 	TotalCashFromOperatingActivities YahooRawFmt `json:"totalCashFromOperatingActivities"`
-	CapitalExpenditures         YahooRawFmt `json:"capitalExpenditures"`
-	Depreciation                YahooRawFmt `json:"depreciation"`
-	StockBasedCompensation      YahooRawFmt `json:"stockBasedCompensation"`
+	CapitalExpenditures              YahooRawFmt `json:"capitalExpenditures"`
+	Depreciation                     YahooRawFmt `json:"depreciation"`
+	StockBasedCompensation           YahooRawFmt `json:"stockBasedCompensation"`
 }
 
 type YahooEarningsTrend struct {
@@ -217,21 +217,21 @@ type YahooEarningsTrend struct {
 }
 
 type YahooTrendItem struct {
-	Period           string `json:"period"` // "0q", "+1q", "0y", "+1y", "+2y"
-	EndDate          string `json:"endDate"`
+	Period           string      `json:"period"` // "0q", "+1q", "0y", "+1y", "+2y"
+	EndDate          string      `json:"endDate"`
 	Growth           YahooRawFmt `json:"growth"`
 	EarningsEstimate struct {
-		Avg             YahooRawFmt `json:"avg"`
-		Low             YahooRawFmt `json:"low"`
-		High            YahooRawFmt `json:"high"`
+		Avg              YahooRawFmt `json:"avg"`
+		Low              YahooRawFmt `json:"low"`
+		High             YahooRawFmt `json:"high"`
 		NumberOfAnalysts YahooRawFmt `json:"numberOfAnalysts"`
 	} `json:"earningsEstimate"`
 	RevenueEstimate struct {
-		Avg             YahooRawFmt `json:"avg"`
-		Low             YahooRawFmt `json:"low"`
-		High            YahooRawFmt `json:"high"`
+		Avg              YahooRawFmt `json:"avg"`
+		Low              YahooRawFmt `json:"low"`
+		High             YahooRawFmt `json:"high"`
 		NumberOfAnalysts YahooRawFmt `json:"numberOfAnalysts"`
-		Growth          YahooRawFmt `json:"growth"`
+		Growth           YahooRawFmt `json:"growth"`
 	} `json:"revenueEstimate"`
 }
 
@@ -431,26 +431,26 @@ func (s *YahooService) FetchFundamentalsTimeseries(ctx context.Context, ticker s
 	}
 
 	types := []string{
-		"annualTotalRevenue", "annualCostOfRevenue", "annualGrossProfit", "annualOperatingIncome",
-		"annualOperatingExpense", "annualNetIncomeContinuousOperations", "annualNetIncome", "annualDilutedEPS",
+		"annualTotalRevenue", "annualOperatingRevenue", "annualCostOfRevenue", "annualGrossProfit", "annualOperatingIncome",
+		"annualOperatingExpense", "annualNetIncomeContinuousOperations", "annualNetIncome", "annualDilutedEPS", "annualBasicEPS",
 		"annualOperatingCashFlow", "annualCapitalExpenditure", "annualNetOtherInvestingChanges", "annualInvestingCashFlow", "annualEndCashPosition", "annualCashAndCashEquivalents",
 		"annualTotalDebt", "annualTotalStockholderEquity", "annualStockholdersEquity", "annualReconciledDepreciation",
 		"annualNormalizedEBITDA", "annualEBITDA", "annualFreeCashFlow", "annualPreferredStock",
 		"annualStockBasedCompensation",
 		"annualDilutedAverageShares", "annualOrdinarySharesNumber", "annualBasicAverageShares",
 		"annualCashDividendsPaid",
-		"trailingTotalRevenue", "trailingCostOfRevenue", "trailingGrossProfit", "trailingOperatingIncome",
-		"trailingOperatingExpense", "trailingNetIncomeContinuousOperations", "trailingNetIncome", "trailingDilutedEPS",
+		"trailingTotalRevenue", "trailingOperatingRevenue", "trailingCostOfRevenue", "trailingGrossProfit", "trailingOperatingIncome",
+		"trailingOperatingExpense", "trailingNetIncomeContinuousOperations", "trailingNetIncome", "trailingDilutedEPS", "trailingBasicEPS",
 		"trailingOperatingCashFlow", "trailingCapitalExpenditure", "trailingNetOtherInvestingChanges", "trailingInvestingCashFlow", "trailingEndCashPosition", "trailingCashAndCashEquivalents",
 		"trailingTotalDebt", "trailingLongTermDebt", "trailingTotalStockholderEquity", "trailingStockholdersEquity", "trailingReconciledDepreciation",
 		"trailingNormalizedEBITDA", "trailingEBITDA", "trailingFreeCashFlow",
 		"trailingStockBasedCompensation",
 		"trailingDilutedAverageShares", "trailingOrdinarySharesNumber",
 		"trailingCashDividendsPaid",
-		"quarterlyTotalRevenue", "quarterlyCostOfRevenue", "quarterlyGrossProfit", "quarterlyOperatingIncome",
+		"quarterlyTotalRevenue", "quarterlyOperatingRevenue", "quarterlyCostOfRevenue", "quarterlyGrossProfit", "quarterlyOperatingIncome",
 		"quarterlyNetIncomeContinuousOperations", "quarterlyNetIncome", "quarterlyOperatingCashFlow", "quarterlyCapitalExpenditure",
 		"quarterlyNetOtherInvestingChanges", "quarterlyInvestingCashFlow",
-		"quarterlyReconciledDepreciation", "quarterlyDilutedEPS", "quarterlyEndCashPosition", "quarterlyTotalDebt", "quarterlyLongTermDebt",
+		"quarterlyReconciledDepreciation", "quarterlyDilutedEPS", "quarterlyBasicEPS", "quarterlyEndCashPosition", "quarterlyTotalDebt", "quarterlyLongTermDebt",
 		"quarterlyTotalStockholderEquity", "quarterlyDilutedAverageShares", "quarterlyOrdinarySharesNumber",
 		"quarterlyCashDividendsPaid",
 		"quarterlyStockBasedCompensation",
@@ -479,6 +479,12 @@ func (s *YahooService) FetchFundamentalsTimeseries(ctx context.Context, ticker s
 		return nil, err
 	}
 
+	return parseFundamentalsTimeseries(ticker, data)
+}
+
+// parseFundamentalsTimeseries maps a Yahoo fundamentals-timeseries payload into statements.
+// IFRS issuers such as KER.PA often publish annualOperatingRevenue and omit annualTotalRevenue.
+func parseFundamentalsTimeseries(ticker string, data []byte) ([]model.FinancialStatement, error) {
 	var env YahooTimeseriesEnvelope
 	if err := json.Unmarshal(data, &env); err != nil {
 		return nil, err
@@ -575,6 +581,16 @@ func (s *YahooService) FetchFundamentalsTimeseries(ctx context.Context, ticker s
 			switch metricName {
 			case "annualTotalRevenue", "quarterlyTotalRevenue", "trailingTotalRevenue":
 				st.Revenue = numVal
+			case "annualOperatingRevenue", "quarterlyOperatingRevenue", "trailingOperatingRevenue":
+				// Operating revenue is the sales line when total revenue is absent.
+				// A later total-revenue fact still overwrites this value.
+				if st.Revenue == 0 {
+					st.Revenue = numVal
+				}
+			case "annualBasicEPS", "quarterlyBasicEPS", "trailingBasicEPS":
+				if st.AdjEPS == 0 {
+					st.AdjEPS = numVal
+				}
 			case "annualCostOfRevenue", "quarterlyCostOfRevenue", "trailingCostOfRevenue":
 				st.CostOfRevenue = numVal
 			case "annualGrossProfit", "quarterlyGrossProfit", "trailingGrossProfit":
@@ -633,6 +649,24 @@ func (s *YahooService) FetchFundamentalsTimeseries(ctx context.Context, ticker s
 		results = append(results, *st)
 	}
 
+	// LTM share count is often missing when only annual shares are published.
+	var latestAnnualShares float64
+	var latestFY int
+	for _, st := range results {
+		if st.PeriodType == model.PeriodAnnual && st.DilutedShares > 0 && st.FiscalYear >= latestFY {
+			latestFY = st.FiscalYear
+			latestAnnualShares = st.DilutedShares
+		}
+	}
+	for i := range results {
+		if results[i].DilutedShares == 0 && latestAnnualShares > 0 && results[i].PeriodType != model.PeriodAnnual {
+			results[i].DilutedShares = latestAnnualShares
+		}
+		if results[i].AdjEPS == 0 && results[i].NetIncome != 0 && results[i].DilutedShares > 0 {
+			results[i].AdjEPS = results[i].NetIncome / results[i].DilutedShares
+		}
+	}
+
 	sort.Slice(results, func(i, j int) bool {
 		if results[i].FiscalYear != results[j].FiscalYear {
 			return results[i].FiscalYear < results[j].FiscalYear
@@ -641,6 +675,43 @@ func (s *YahooService) FetchFundamentalsTimeseries(ctx context.Context, ticker s
 	})
 
 	return results, nil
+}
+
+// EnrichRevenueFromFallback fills a zero or operating-revenue sales line from quote-summary
+// total revenue for the same period. Quote-summary totalRevenue is preferred when it is
+// within 5% above the timeseries figure, which is the usual IFRS operating-vs-total gap.
+func EnrichRevenueFromFallback(primary, fallback []model.FinancialStatement) {
+	if len(primary) == 0 || len(fallback) == 0 {
+		return
+	}
+	for i := range primary {
+		fb := matchStatement(fallback, primary[i])
+		if fb == nil || fb.Revenue == 0 {
+			continue
+		}
+		if primary[i].Revenue == 0 {
+			primary[i].Revenue = fb.Revenue
+			continue
+		}
+		gap := (fb.Revenue - primary[i].Revenue) / math.Abs(fb.Revenue)
+		if gap > 0 && gap < 0.05 {
+			primary[i].Revenue = fb.Revenue
+		}
+	}
+}
+
+func matchStatement(cands []model.FinancialStatement, st model.FinancialStatement) *model.FinancialStatement {
+	for i := range cands {
+		if cands[i].PeriodType == st.PeriodType && cands[i].PeriodEndDate != "" && cands[i].PeriodEndDate == st.PeriodEndDate {
+			return &cands[i]
+		}
+	}
+	for i := range cands {
+		if cands[i].PeriodType == st.PeriodType && cands[i].FiscalYear == st.FiscalYear && cands[i].FiscalPeriod == st.FiscalPeriod {
+			return &cands[i]
+		}
+	}
+	return nil
 }
 
 // ExtractStatements builds model.FinancialStatement list from Yahoo financial statements.
@@ -669,17 +740,17 @@ func (s *YahooService) ExtractStatements(ticker string, res *YahooQuoteSummaryRe
 		fy := t.Year()
 
 		st := model.FinancialStatement{
-			Ticker:        ticker,
-			PeriodType:    model.PeriodAnnual,
-			FiscalYear:    fy,
-			FiscalPeriod:  model.FiscalPeriodFY,
-			PeriodEndDate: t.Format("2006-01-02"),
-			Revenue:       is.TotalRevenue.Raw,
-			CostOfRevenue: is.CostOfRevenue.Raw,
-			GrossProfit:   is.GrossProfit.Raw,
+			Ticker:          ticker,
+			PeriodType:      model.PeriodAnnual,
+			FiscalYear:      fy,
+			FiscalPeriod:    model.FiscalPeriodFY,
+			PeriodEndDate:   t.Format("2006-01-02"),
+			Revenue:         is.TotalRevenue.Raw,
+			CostOfRevenue:   is.CostOfRevenue.Raw,
+			GrossProfit:     is.GrossProfit.Raw,
 			OperatingIncome: is.OperatingIncome.Raw,
-			NetIncome:     is.NetIncome.Raw,
-			UpdatedAt:     time.Now(),
+			NetIncome:       is.NetIncome.Raw,
+			UpdatedAt:       time.Now(),
 		}
 
 		if st.GrossProfit == 0 && st.Revenue > 0 && st.CostOfRevenue > 0 {
@@ -728,17 +799,17 @@ func (s *YahooService) ExtractStatements(ticker string, res *YahooQuoteSummaryRe
 		}
 
 		st := model.FinancialStatement{
-			Ticker:        ticker,
-			PeriodType:    model.PeriodQuarterly,
-			FiscalYear:    fy,
-			FiscalPeriod:  fp,
-			PeriodEndDate: t.Format("2006-01-02"),
-			Revenue:       is.TotalRevenue.Raw,
-			CostOfRevenue: is.CostOfRevenue.Raw,
-			GrossProfit:   is.GrossProfit.Raw,
+			Ticker:          ticker,
+			PeriodType:      model.PeriodQuarterly,
+			FiscalYear:      fy,
+			FiscalPeriod:    fp,
+			PeriodEndDate:   t.Format("2006-01-02"),
+			Revenue:         is.TotalRevenue.Raw,
+			CostOfRevenue:   is.CostOfRevenue.Raw,
+			GrossProfit:     is.GrossProfit.Raw,
 			OperatingIncome: is.OperatingIncome.Raw,
-			NetIncome:     is.NetIncome.Raw,
-			UpdatedAt:     time.Now(),
+			NetIncome:       is.NetIncome.Raw,
+			UpdatedAt:       time.Now(),
 		}
 
 		if cf, ok := cfqMap[int64(is.EndDate.Raw)]; ok {
@@ -780,12 +851,12 @@ func (s *YahooService) ExtractConsensusEstimates(ticker string, res *YahooQuoteS
 
 			if item.RevenueEstimate.Avg.Raw > 0 || item.EarningsEstimate.Avg.Raw != 0 {
 				est := model.ConsensusEstimate{
-					Ticker:       ticker,
-					FiscalYear:   targetFY,
-					EstRevenue:   item.RevenueEstimate.Avg.Raw,
-					EstEPS:       item.EarningsEstimate.Avg.Raw,
-					Source:       model.SourceConsensus,
-					UpdatedAt:    time.Now(),
+					Ticker:     ticker,
+					FiscalYear: targetFY,
+					EstRevenue: item.RevenueEstimate.Avg.Raw,
+					EstEPS:     item.EarningsEstimate.Avg.Raw,
+					Source:     model.SourceConsensus,
+					UpdatedAt:  time.Now(),
 				}
 				estimates = append(estimates, est)
 			}

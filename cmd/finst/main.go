@@ -16,7 +16,7 @@ import (
 	"github.com/arisolta/finst/internal/ui"
 )
 
-const Version = "v1.0.11"
+const Version = "v1.0.12"
 
 func main() {
 	var (
@@ -211,6 +211,7 @@ func main() {
 				yahooEstimates = yahooService.ExtractConsensusEstimates(ticker, res, time.Now().Year()-1)
 			}
 			// Fetch full fundamental timeseries (provides Gross Profit, D&A, CapEx, Balance Sheet for international stocks)
+			quoteStatements := yahooStatements
 			tsStatements, tsErr := yahooService.FetchFundamentalsTimeseries(ctx, ticker)
 			if tsErr == nil && len(tsStatements) > 0 {
 				if len(yahooStatements) == 0 {
@@ -228,6 +229,9 @@ func main() {
 						yahooStatements = tsStatements
 					}
 				}
+				// Quote summary still carries reported total revenue when the timeseries
+				// payload only has operating revenue (common on Euronext IFRS names).
+				api.EnrichRevenueFromFallback(yahooStatements, quoteStatements)
 			}
 		}()
 
